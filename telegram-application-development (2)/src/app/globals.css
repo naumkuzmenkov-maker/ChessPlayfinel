@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --tg-bg: #17212b;
+  --tg-card: #1f2c3a;
+  --tg-card-hover: color-mix(in srgb, var(--tg-card) 86%, #ffffff 14%);
+  --tg-border: rgba(255, 255, 255, 0.09);
+  --tg-text: #eef4fb;
+  --tg-hint: #8ba0b6;
+  --tg-accent: #54a9eb;
+  --tg-on-accent: #ffffff;
+  --tg-danger: #ff5c5c;
+  --tg-success: #48c97e;
+  --tg-shadow: 0 32px 70px -28px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --tg-bg: #ffffff;
+  --tg-card: #f1f4f8;
+  --tg-card-hover: color-mix(in srgb, var(--tg-card) 90%, #0f172a 10%);
+  --tg-border: rgba(15, 23, 42, 0.09);
+  --tg-text: #0f1b2a;
+  --tg-hint: #6b7c93;
+  --tg-accent: #2ea6ff;
+  --tg-on-accent: #ffffff;
+  --tg-danger: #e5484d;
+  --tg-success: #2eb872;
+  --tg-shadow: 0 32px 70px -28px rgba(15, 23, 42, 0.45);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  color: #eef4fb;
+  background-color: #080d14;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(84, 169, 235, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(124, 92, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 60% 100%, rgba(72, 201, 126, 0.1), transparent 45%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tg-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--tg-text) 22%, transparent) transparent;
+  overscroll-behavior: contain;
+}
+
+.tg-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tg-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--tg-text) 20%, transparent);
+  border-radius: 999px;
+}
+
+.tg-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes tg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tg-rise {
+  animation: tg-rise 0.22s ease-out both;
+}
+
+@keyframes tg-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tg-pop {
+  animation: tg-pop 0.22s ease-out both;
+}
+
+/* ------------------------- анимации повышения ранга ------------------------ */
+
+@keyframes rank-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rank-overlay {
+  animation: rank-overlay-in 0.24s ease-out both;
+}
+
+@keyframes rank-badge-pop {
+  0% {
+    transform: scale(0.3) rotate(-16deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.16) rotate(6deg);
+    opacity: 1;
+  }
+  78% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.rank-pop {
+  animation: rank-badge-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes rank-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px var(--rank-glow, #fff));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px var(--rank-glow, #fff));
+  }
+}
+
+.rank-glow {
+  animation: rank-glow-pulse 1.9s ease-in-out 0.5s infinite;
+}
+
+@keyframes rank-rays-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.rank-rays {
+  transform: translate(-50%, -50%);
+  animation: rank-rays-spin 14s linear infinite;
+}
+
+@keyframes rank-confetti-fall {
+  0% {
+    top: -10%;
+    opacity: 0;
+    transform: translateX(0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+    transform: translateX(var(--dx, 0px)) rotate(var(--rot, 360deg));
+  }
+}
+
+.rank-confetti-piece {
+  animation: rank-confetti-fall var(--dur, 2.2s) var(--delay, 0s) ease-in both;
+}
+
+@keyframes rank-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rank-rise {
+  animation: rank-rise 0.42s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-pop,
+  .rank-glow,
+  .rank-rays,
+  .rank-confetti-piece,
+  .rank-rise,
+  .rank-overlay {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

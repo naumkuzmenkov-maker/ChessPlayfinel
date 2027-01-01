@@ -1,0 +1,58 @@
+# Запуск приложения на своём сервере: приложение + PostgreSQL + HTTPS (Caddy).
+#
+# 1) скопируйте .env.example в .env и укажите APP_DOMAIN и POSTGRES_PASSWORD
+# 2) docker compose up -d --build
+# 3) docker compose run --rm app npx drizzle-kit push --config drizzle.config.deploy.ts
+# 4) откройте https://<APP_DOMAIN> и подключите бота кнопкой 🤖 в шапке
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chess}
+      POSTGRES_DB: chess
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chess -d chess"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://chess:${POSTGRES_PASSWORD:-chess}@db:5432/chess
+      # Публичный адрес приложения — на него бот ставит вебхук и открывает Mini App
+      APP_URL: https://${APP_DOMAIN:-localhost}
+      # Необязательно: токен можно ввести прямо в приложении (кнопка 🤖 в шапке)
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
